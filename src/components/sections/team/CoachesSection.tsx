@@ -110,7 +110,7 @@ function TagPill({ label, style }: { label: string; style: Pathway["tagStyle"] }
   if (style === "white-fill-orange") {
     return (
       <span
-        className="px-4 py-[10px] text-[13px] bg-white"
+        className="px-3 py-[8px] text-[12px] bg-white"
         style={{ fontFamily: "var(--font-league-spartan)", color: "#FD710A" }}
       >
         {label}
@@ -120,7 +120,7 @@ function TagPill({ label, style }: { label: string; style: Pathway["tagStyle"] }
   if (style === "white-outline") {
     return (
       <span
-        className="px-4 py-[10px] text-[13px] border border-white/70 text-white"
+        className="px-3 py-[8px] text-[12px] border border-white/70 text-white"
         style={{ fontFamily: "var(--font-league-spartan)" }}
       >
         {label}
@@ -129,7 +129,7 @@ function TagPill({ label, style }: { label: string; style: Pathway["tagStyle"] }
   }
   return (
     <span
-      className="px-4 py-[10px] text-[13px] border border-[#2C2E3A]/40"
+      className="px-3 py-[8px] text-[12px] border border-[#2C2E3A]/40"
       style={{ fontFamily: "var(--font-league-spartan)", color: "#474747" }}
     >
       {label}
@@ -140,20 +140,20 @@ function TagPill({ label, style }: { label: string; style: Pathway["tagStyle"] }
 export default function CoachesSection() {
   return (
     <section>
-      {/* Section header — white bg */}
+      {/* Section header */}
       <div className="bg-white">
         <div
           className="max-w-[1440px] mx-auto px-6 lg:px-[107px]"
-          style={{ paddingTop: "80px", paddingBottom: "50px" }}
+          style={{ paddingTop: "60px", paddingBottom: "40px" }}
         >
           <p
-            className="text-[#FD710A] text-[25px] font-medium mb-3"
+            className="text-[#FD710A] text-[20px] lg:text-[25px] font-medium mb-3"
             style={{ fontFamily: "var(--font-league-spartan)", lineHeight: "23px" }}
           >
             The Coaches
           </p>
           <h2
-            className="text-[#2C2E3A] leading-[0.88] mb-4 text-[clamp(52px,6vw,85px)]"
+            className="text-[#2C2E3A] leading-[0.88] mb-4 text-[clamp(40px,6vw,85px)]"
             style={{ fontFamily: "var(--font-bebas-neue)" }}
           >
             Three Paths. One Coaching Team.
@@ -172,31 +172,32 @@ export default function CoachesSection() {
         <div key={id} style={{ backgroundColor: bg }}>
           <div
             className="max-w-[1440px] mx-auto px-6 lg:px-[107px]"
-            style={{ paddingTop: "70px", paddingBottom: "87px" }}
+            style={{ paddingTop: "50px", paddingBottom: "60px" }}
           >
-            {/* Top row: heading LEFT, description RIGHT */}
-            <div className="flex items-start justify-between mb-12 gap-8">
+
+            {/* Top row: heading + description — stacked on mobile, side-by-side on desktop */}
+            <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-10">
               <h3
-                className="leading-[0.88] shrink-0 text-[clamp(48px,6vw,85px)]"
+                className="leading-[0.88] text-[clamp(40px,5vw,85px)]"
                 style={{ fontFamily: "var(--font-bebas-neue)", color: headingColor }}
               >
                 {heading}
               </h3>
               <p
-                className="text-[20px] leading-[1.4] text-right max-w-[526px]"
+                className="text-[16px] lg:text-[20px] leading-[1.4] md:text-right md:max-w-[526px]"
                 style={{ fontFamily: "var(--font-league-spartan)", color: descColor }}
               >
                 {description}
               </p>
             </div>
 
-            {/* Two coach cards stacked vertically */}
-            <div className="flex flex-col gap-[58px]">
+            {/* Coach cards */}
+            <div className="flex flex-col gap-10 lg:gap-[58px]">
               {coaches.map((coach) => (
-                <div key={coach.name} className="grid grid-cols-[280px_1fr] gap-[120px] items-start">
+                <div key={coach.name} className="flex flex-col md:grid md:grid-cols-[260px_1fr] md:gap-10 lg:gap-[120px] items-start gap-6">
 
                   {/* Photo */}
-                  <div className="relative overflow-hidden" style={{ height: "256px" }}>
+                  <div className="relative overflow-hidden w-full h-[240px] md:h-[256px] md:w-[260px] shrink-0">
                     {coach.photo ? (
                       <Image src={coach.photo} alt={coach.name} fill className="object-cover" />
                     ) : (
@@ -205,13 +206,13 @@ export default function CoachesSection() {
                         style={{ backgroundColor: "rgba(255,255,255,0.08)" }}
                       >
                         <span
-                          className="text-[80px] leading-none"
+                          className="text-[60px] leading-none"
                           style={{ fontFamily: "var(--font-bebas-neue)", color: "rgba(255,255,255,0.25)" }}
                         >
                           ?
                         </span>
                         <span
-                          className="text-[18px]"
+                          className="text-[15px]"
                           style={{ fontFamily: "var(--font-league-spartan)", color: "rgba(255,255,255,0.3)" }}
                         >
                           Photo not available
@@ -223,12 +224,12 @@ export default function CoachesSection() {
                   {/* Info */}
                   <div>
                     <p
-                      className="text-[30px] leading-tight mb-4"
+                      className="text-[26px] lg:text-[30px] leading-tight mb-3"
                       style={{ fontFamily: "var(--font-bebas-neue)", color: nameColor }}
                     >
                       {coach.name}
                     </p>
-                    <div className="flex gap-2 flex-wrap mb-5">
+                    <div className="flex gap-2 flex-wrap mb-4">
                       <TagPill label={`Primary: ${coach.primary}`} style={tagStyle} />
                       <TagPill label={`Secondary: ${coach.secondary}`} style={tagStyle} />
                     </div>
