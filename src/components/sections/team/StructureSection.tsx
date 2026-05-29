@@ -1,14 +1,14 @@
-﻿import Image from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 
 export default function StructureSection() {
   return (
     <section className="bg-white overflow-hidden">
       <div className="max-w-[1440px] mx-auto px-6 lg:px-[107px]" style={{ paddingTop: "50px", paddingBottom: "80px" }}>
-        <div className="grid lg:grid-cols-[580px_1fr] gap-[57px] items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-[580px_1fr] gap-10 lg:gap-[57px] items-center">
 
-          {/* LEFT â€” image */}
-          <div className="relative overflow-hidden" style={{ height: "564px" }}>
+          {/* LEFT - image */}
+          <div className="relative overflow-hidden h-[280px] lg:h-[564px]">
             <Image
               src="/images/team/team-structure-panel.jpg"
               alt="Coaching structure"
@@ -17,7 +17,7 @@ export default function StructureSection() {
             />
           </div>
 
-          {/* RIGHT â€” text */}
+          {/* RIGHT - text */}
           <div>
             <p
               className="text-[#FD710A] text-[25px] font-medium mb-3"
@@ -26,7 +26,7 @@ export default function StructureSection() {
               How We&rsquo;re Structured
             </p>
             <h2
-              className="text-black leading-[0.88] mb-8 text-[clamp(52px,6vw,85px)]"
+              className="text-black leading-[0.88] mb-8 text-[clamp(40px,6vw,85px)]"
               style={{ fontFamily: "var(--font-bebas-neue)" }}
             >
               Hire A Team, Not A Trainer.
@@ -55,4 +55,3 @@ export default function StructureSection() {
     </section>
   );
 }
-

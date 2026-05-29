@@ -13,10 +13,10 @@ export default function FounderSection() {
         className="max-w-[1440px] mx-auto px-6 lg:px-[107px]"
         style={{ paddingTop: "80px", paddingBottom: "80px" }}
       >
-        <div className="grid lg:grid-cols-[580px_1fr] gap-16 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-[580px_1fr] gap-10 lg:gap-16 items-start">
 
           {/* LEFT — photo */}
-          <div className="relative overflow-hidden" style={{ height: "577px" }}>
+          <div className="relative overflow-hidden h-[300px] lg:h-[577px]">
             <Image
               src="/images/team/team-brian.jpg"
               alt="Brian Velez — Founder"
@@ -55,8 +55,8 @@ export default function FounderSection() {
               their clients&rsquo; intelligence.
             </p>
 
-            {/* 3 stat cards — equal-width grid */}
-            <div className="grid grid-cols-3">
+            {/* 3 stat cards — stacked on mobile, side-by-side on desktop */}
+            <div className="grid grid-cols-1 sm:grid-cols-3">
               {cards.map(({ label, sub, bg, color }) => (
                 <div
                   key={label}
@@ -65,12 +65,12 @@ export default function FounderSection() {
                 >
                   <p
                     className="leading-none mb-2"
-                    style={{ fontFamily: "var(--font-bebas-neue)", fontSize: "28px", color }}
+                    style={{ fontFamily: "var(--font-bebas-neue)", fontSize: "clamp(22px, 3vw, 28px)", color }}
                   >
                     {label}
                   </p>
                   <p
-                    className="text-[15px] leading-tight"
+                    className="text-[13px] lg:text-[15px] leading-tight"
                     style={{ fontFamily: "var(--font-league-spartan)", color }}
                   >
                     {sub}
