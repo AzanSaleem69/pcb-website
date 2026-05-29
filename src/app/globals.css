@@ -1,0 +1,22 @@
+@import "tailwindcss";
+
+:root {
+  --orange: #FD710A;
+  --dark: #0A0B0F;
+  --cream: #FAF6F2;
+  --gray-light: #E2E2E2;
+  --footer-dark: #333333;
+  --header-height: 112px;
+}
+
+@theme inline {
+  --font-display: var(--font-bebas-neue);
+  --font-sans: var(--font-dm-sans);
+  --font-spartan: var(--font-league-spartan);
+}
+
+body {
+  background: #ffffff;
+  color: #111111;
+  font-family: var(--font-dm-sans), sans-serif;
+}
